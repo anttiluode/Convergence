@@ -1,0 +1,245 @@
+[
+  {
+    "settings": {
+      "mind": "replay",
+      "seed": 731,
+      "tasks": 100,
+      "budget": 80
+    },
+    "seconds": 4.62517906000005,
+    "summary": {
+      "eye": {
+        "right": 90,
+        "questions": 0,
+        "checks": 3570,
+        "predictions": 0
+      },
+      "mind": {
+        "right": 88,
+        "questions": 0,
+        "checks": 3256,
+        "predictions": 0
+      },
+      "combined": {
+        "right": 92,
+        "questions": 0,
+        "checks": 3227,
+        "predictions": 0
+      },
+      "audit": {
+        "right": 99,
+        "questions": 0,
+        "checks": 63390,
+        "predictions": 0
+      },
+      "random": {
+        "right": 99,
+        "questions": 7,
+        "checks": 0,
+        "predictions": 34
+      },
+      "active": {
+        "right": 100,
+        "questions": 7,
+        "checks": 0,
+        "predictions": 4356
+      },
+      "first": {
+        "right": 100,
+        "questions": 7,
+        "checks": 0,
+        "predictions": 3682
+      },
+      "memory": {
+        "right": 100,
+        "questions": 7,
+        "checks": 0,
+        "predictions": 3823
+      },
+      "expand": {
+        "right": 100,
+        "questions": 7,
+        "checks": 0,
+        "predictions": 4356
+      }
+    },
+    "repaired_agreement": [
+      39
+    ],
+    "expanded": []
+  },
+  {
+    "settings": {
+      "mind": "random",
+      "seed": 732,
+      "tasks": 500,
+      "budget": 80
+    },
+    "seconds": 42.67930541800001,
+    "summary": {
+      "eye": {
+        "right": 434,
+        "questions": 0,
+        "checks": 17164,
+        "predictions": 0
+      },
+      "mind": {
+        "right": 430,
+        "questions": 0,
+        "checks": 17712,
+        "predictions": 0
+      },
+      "combined": {
+        "right": 430,
+        "questions": 0,
+        "checks": 17216,
+        "predictions": 0
+      },
+      "audit": {
+        "right": 479,
+        "questions": 0,
+        "checks": 318914,
+        "predictions": 0
+      },
+      "random": {
+        "right": 488,
+        "questions": 51,
+        "checks": 0,
+        "predictions": 259
+      },
+      "active": {
+        "right": 496,
+        "questions": 51,
+        "checks": 0,
+        "predictions": 23712
+      },
+      "first": {
+        "right": 496,
+        "questions": 51,
+        "checks": 0,
+        "predictions": 18871
+      },
+      "memory": {
+        "right": 496,
+        "questions": 51,
+        "checks": 0,
+        "predictions": 20168
+      },
+      "expand": {
+        "right": 500,
+        "questions": 51,
+        "checks": 74528,
+        "predictions": 23712
+      }
+    },
+    "repaired_agreement": [
+      78,
+      110,
+      128,
+      154,
+      234,
+      250,
+      344,
+      378,
+      394,
+      409,
+      421,
+      442,
+      444,
+      451,
+      464,
+      470,
+      481
+    ],
+    "expanded": [
+      29,
+      34,
+      208,
+      222
+    ]
+  },
+  {
+    "settings": {
+      "mind": "random",
+      "seed": 733,
+      "tasks": 500,
+      "budget": 80
+    },
+    "seconds": 41.54086595599995,
+    "summary": {
+      "eye": {
+        "right": 453,
+        "questions": 0,
+        "checks": 16188,
+        "predictions": 0
+      },
+      "mind": {
+        "right": 441,
+        "questions": 0,
+        "checks": 17377,
+        "predictions": 0
+      },
+      "combined": {
+        "right": 452,
+        "questions": 0,
+        "checks": 16418,
+        "predictions": 0
+      },
+      "audit": {
+        "right": 484,
+        "questions": 0,
+        "checks": 315910,
+        "predictions": 0
+      },
+      "random": {
+        "right": 490,
+        "questions": 41,
+        "checks": 0,
+        "predictions": 229
+      },
+      "active": {
+        "right": 495,
+        "questions": 41,
+        "checks": 0,
+        "predictions": 23492
+      },
+      "first": {
+        "right": 493,
+        "questions": 41,
+        "checks": 0,
+        "predictions": 19100
+      },
+      "memory": {
+        "right": 492,
+        "questions": 41,
+        "checks": 0,
+        "predictions": 21453
+      },
+      "expand": {
+        "right": 500,
+        "questions": 41,
+        "checks": 93160,
+        "predictions": 23492
+      }
+    },
+    "repaired_agreement": [
+      1,
+      16,
+      52,
+      180,
+      186,
+      242,
+      278,
+      316,
+      355,
+      362
+    ],
+    "expanded": [
+      40,
+      83,
+      113,
+      132,
+      213
+    ]
+  }
+]

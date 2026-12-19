@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Convergence · Experiment log</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b22;color:#e5edf1;font:15px/1.5 system-ui}
+main{width:min(1120px,94%);margin:28px auto}h1{font-size:clamp(36px,6vw,66px);letter-spacing:-.05em;line-height:1;margin:8px 0}
+h2{font-size:21px;margin:0 0 10px}p,figcaption,small{color:#afc3d0}small{letter-spacing:.11em}
+b,strong{color:#80ead2}article,section{border:1px solid #334956;border-radius:16px;background:#172832;padding:18px;min-width:0}
+.split{display:grid;grid-template-columns:1fr 1.24fr;gap:14px}section{margin-top:16px}
+nav,.strip{display:flex;flex-wrap:wrap;align-items:center;gap:10px}nav{margin:12px 0}
+button,select{background:#233b49;border:1px solid #4d6976;border-radius:7px;color:inherit;font:inherit;padding:7px;cursor:pointer;max-width:100%}
+button:hover{border-color:#80ead2}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{text-align:right;border-bottom:1px solid #344a56;padding:6px 3px}th{font-size:12px;color:#a8beca}td:first-child,th:first-child{text-align:left}
+figure{margin:0;flex:1;min-width:115px;text-align:center}canvas{width:100%;max-width:158px}
+#event{color:#ffcb83}#story{font-size:17px}#paths{overflow-x:auto}#paths td{text-align:left}#paths td:last-child{text-align:right}
+@media(max-width:800px){.split{grid-template-columns:1fr}article,section{padding:12px}body{font-size:14px}}
+</style>
+<main><small>GRIDPUZZLES &nbsp; / &nbsp; OBSERVATION LAB</small>
+<h1>Convergence</h1><p id="subtitle"></p>
+<div class="split">
+<article><h2>Find a rule</h2><table><thead><tr><th>Search</th><th>Solved</th><th>Checks</th></tr></thead><tbody id="find"></tbody></table>
+<p id="cost"></p></article>
+<article><h2>Test competing rules</h2><table><thead><tr><th>After full search</th><th>Solved</th><th>Questions</th><th>Predictions</th></tr></thead><tbody id="test"></tbody></table>
+<p>Each policy gets at most one answer per puzzle. Predictions count candidate program runs on proposed questions.</p></article>
+</div>
+<section><small>EXPERIMENT REPLAY</small>
+<nav><select id="task" aria-label="Puzzle"></select><button id="next">Next question →</button>
+<select id="policy" aria-label="Question policy"><option value="active">Most informative</option><option value="expand">Expand on contradiction</option><option value="random">Random</option><option value="first">First split</option><option value="memory">Memory first</option></select></nav>
+<h2 id="story"></h2>
+<div class="split"><div><div class="strip" id="example"></div><button id="pair">Next demonstration</button></div>
+<div id="paths"><table><tbody id="programs"></tbody></table></div></div>
+<hr style="border:0;border-top:1px solid #354c58;margin:20px 0">
+<h2 id="event"></h2><div class="strip" id="proof"></div><p id="detail"></p>
+<details><summary>Reveal generator and hidden checks</summary><p id="truth"></p><div id="hidden" class="strip"></div></details>
+</section>
+<p>Agreement means identical committed paths. Two different programs can behave identically. Passing both hidden grids does not establish a unique rule.</p>
+</main>
+<script>
+const data=/*RESULT*/null;
+const $=id=>document.getElementById(id),rows=data.rows,N=rows.length,S=data.summary;
+const labels={expand:'Expand on contradiction',eye:'Eye · pixels',mind:'Mind',combined:'Combined',audit:'No question',active:'Most informative',random:'Random',first:'First split',memory:'Memory first'};
+const source={replay:'Recorded Qwen3-1.7B · block 8',random:'Random ReLU · pixels',qwen:'Live Qwen3-1.7B · block 8',untrained:'Untrained Qwen architecture'};
+$('subtitle').textContent=[source[data.settings.mind],N+' puzzles','seed '+data.settings.seed,data.settings.budget+' checks per search'].join('   /   ');
+function line(id,values){const tr=$(id).insertRow();for(const v of values)tr.insertCell().textContent=v}
+for(const k of ['eye','mind','combined'])line('find',[labels[k],S[k].right+' / '+N,S[k].checks]);
+for(const k of ['audit','random','active','first','memory','expand'])line('test',[labels[k],S[k].right+' / '+N,S[k].questions,S[k].predictions]);
+$('cost').textContent='Testing competing rules adds '+S.audit.checks.toLocaleString()+' checks across all puzzles. Every question policy shares this full search. Expansion adds '+S.expand.checks.toLocaleString()+' more checks over all nine colours.';
+const palette=['#0a141d','#529aff','#fa6459','#46d197','#ffda66','#8094a6','#ec78bd','#fe913f','#87def0','#a34455'];
+function tile(id,g,label){
+ const f=document.createElement('figure'),c=document.createElement('canvas'),cap=document.createElement('figcaption');
+ c.width=c.height=320;const ctx=c.getContext('2d'),h=g.length,w=g[0].length,k=316/Math.max(h,w);
+ g.forEach((row,i)=>row.forEach((v,j)=>{ctx.fillStyle=palette[v];ctx.fillRect((320-k*w)/2+j*k,(320-k*h)/2+i*k,k-2,k-2)}));
+ cap.textContent=label+' · '+h+'×'+w;f.append(c,cap);$(id).append(f)
+}
+function path(p){return p.join(' → ')||'No fit'}
+const task=$('task'),policy=$('policy');
+rows.forEach((r,i)=>task.add(new Option('Puzzle '+r.id+(r.scores.active.query?' · question':'')+(!r.scores.audit.right?' · miss':''),i)));
+let index=0;
+function render(){
+ const r=rows[task.selectedIndex],s=r.scores,k=policy.value,q=s[k].query;
+ $('story').textContent=(r.agree?'Same path':s.mind.path.length&&s.eye.path.length?'Different paths':'Incomplete search')+' · '+r.fits+' fitting programs';
+ for(const id of ['example','proof','programs','hidden'])$(id).replaceChildren();
+ tile('example',r.train[index][0],'Input '+(index+1));tile('example',r.train[index][1],'Demonstration');
+ for(const key of ['eye','mind','combined','audit',k])line('programs',[labels[key],path(s[key].path),s[key].right?'Pass':'Miss']);
+ $('event').textContent=q?'What would separate these explanations?':'No observation purchased';
+ if(k==='expand'&&s.expand.checks)$('event').textContent='No candidate survived. Search all colours.';
+ if(q){
+ tile('proof',q.grid,'Proposed input');tile('proof',q.before,path(s.audit.path));tile('proof',q.other,path(q.rival));tile('proof',q.answer,'World answer');
+ $('detail').textContent=q.survivors+' of '+r.fits+' programs survive. '+(s[k].right&&!s.audit.right?'This question repaired a missed puzzle.':s[k].right?'The chosen rule passed both tests.':'The remaining choice failed.')
+ }else $('detail').textContent=r.fits<2?'Fewer than two explanations fit.':'No tested input separated the candidates.';
+ $('truth').textContent=r.truth.map(([n,p])=>n+(p.length?'('+p.join(', ')+')':'')).join(' → ');
+ r.test.forEach(([g,y],i)=>{tile('hidden',g,'Test '+(i+1));tile('hidden',y,'Expected')})
+}
+function select(i){task.selectedIndex=i<0?0:i;index=0;render()}
+task.onchange=()=>select(task.selectedIndex);policy.onchange=render;
+$('pair').onclick=()=>{index=(index+1)%3;render()};
+$('next').onclick=()=>{for(let j=1;j<=N;j++){let i=(task.selectedIndex+j)%N;if(rows[i].scores[policy.value].query)return select(i)}};
+select(rows.findIndex(r=>!r.scores.audit.right&&r.scores.active.right));
+</script></html>
